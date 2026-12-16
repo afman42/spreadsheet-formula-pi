@@ -13,6 +13,8 @@ Checklist: text numbers ("1043", left-aligned) are ignored — convert with VALU
 def validate(text):
     if not 1 <= len(text) <= 1000:
         raise ValueError("Entry must contain 1 to 1000 characters")
+    if text != text.strip():
+        raise ValueError("Entry must not have leading or trailing whitespace")
     required = (
         "MISSING INVOICE NUMBERS",
         "=LET(",
